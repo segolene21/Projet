@@ -342,7 +342,7 @@
     e.preventDefault();
     if (!cur || cur.mode === "vue") return;
     var a = cur.art, cat = cur.cat, col = cur.col;
-    var occ = $("#f-occasion").value, date = $("#f-date").value;
+    var occ = ($("#m-form input[name=occasion]:checked") || {}).value || "", date = $("#f-date").value;
     var prix = a.prix || (col && col.prix) || "";
     var lignes = ["Bonjour Memory Craft,", "Je souhaite commander : " + a.titre + " (" + cat.nom + (col ? ", " + col.titre : "") + ")"];
     if (prix) lignes.push("Prix indiqué : " + prix);
